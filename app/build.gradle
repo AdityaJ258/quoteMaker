@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.quotemaker.mobile'
+    compileSdk 36
+
+    defaultConfig {
+        // Change applicationId to your own before publishing. It can never change afterwards.
+        applicationId 'app.quotemaker.mobile'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // A fixed test key, so a new test build installs over the old one and keeps your data.
+    // It is for testing only. Create your own private key for Google Play.
+    signingConfigs {
+        debug {
+            storeFile file('test.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data: blob:; style-src 'self' file:; script-src 'self' file:">
+<title>Quote Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="back" type="button" aria-label="Back" hidden>←</button>
+  <h1 id="heading">Quote Maker</h1>
+  <button id="openSettings" type="button">My business</button>
+</header>
+
+<main id="home">
+  <input id="search" type="search" placeholder="Search client or number" autocomplete="off">
+  <div id="list"></div>
+  <div class="bar">
+    <button id="newQuote" class="primary" type="button">+ Quotation</button>
+    <button id="newInvoice" type="button">+ Invoice</button>
+  </div>
+</main>
+
+<main id="editor" hidden>
+  <section>
+    <label>Client name <input id="client" autocomplete="off" list="clients"></label>
+    <datalist id="clients"></datalist>
+    <label>Client phone <input id="clientPhone" type="tel"></label>
+    <label>Client address <textarea id="clientAddress" rows="2"></textarea></label>
+    <label>Subject (optional) <input id="title" placeholder="e.g. Kitchen renovation"></label>
+    <div class="two">
+      <label>Number <input id="number"></label>
+      <label>Status <select id="status"></select></label>
+      <label>Date <input id="date" type="date"></label>
+      <label><span id="dueLabel">Valid until</span> <input id="due" type="date"></label>
+    </div>
+  </section>
+  <section>
+    <h2>Items</h2>
+    <label>Quick add: one item per line
+      <textarea id="quick" rows="3" placeholder="Visit charge 200&#10;2 x Fan repair @ 350&#10;Painting 1200 sqft @ 18"></textarea>
+    </label>
+    <button id="quickAdd" type="button">Add these items</button>
+    <div id="items"></div>
+    <datalist id="saved"></datalist>
+    <button id="addItem" type="button">+ Add one item</button>
+  </section>
+  <section>
+    <div class="two">
+      <label>Discount <input id="discount" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>Discount type <select id="discountType"><option value="amount">Amount</option><option value="percent">Percent</option></select></label>
+      <label><span id="taxName">Tax</span> % <input id="taxRate" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>Paid / advance <input id="paid" type="number" inputmode="decimal" min="0" step="any"></label>
+    </div>
+    <label>Notes and terms <textarea id="notes" rows="3"></textarea></label>
+    <div id="totals"></div>
+  </section>
+  <div class="row">
+    <button id="duplicate" type="button">Duplicate</button>
+    <button id="convert" type="button">Make invoice</button>
+    <button id="delete" class="danger" type="button">Delete</button>
+  </div>
+  <div class="bar"><button id="preview" class="primary" type="button">Preview and send</button></div>
+</main>
+
+<main id="viewer" hidden>
+  <div id="pages"></div>
+  <div class="bar">
+    <button id="share" class="primary" type="button">Share PDF</button>
+    <button id="save" type="button">Save PDF</button>
+  </div>
+</main>
+
+<main id="settings" hidden>
+  <section>
+    <label>Business name <input id="p_name"></label>
+    <label>Phone <input id="p_phone" type="tel"></label>
+    <label>Email <input id="p_email" type="email"></label>
+    <label>Address <textarea id="p_address" rows="2"></textarea></label>
+    <label>Tax ID line (optional) <input id="p_taxId" placeholder="e.g. GSTIN: 22AAAAA0000A1Z5"></label>
+    <div class="two">
+      <label>Currency symbol <input id="p_currency" maxlength="5"></label>
+      <label>Tax name <input id="p_taxLabel" maxlength="12"></label>
+      <label>Usual tax % <input id="p_taxRate" type="number" inputmode="decimal" min="0" step="any"></label>
+    </div>
+    <label>Payment details <textarea id="p_payment" rows="3" placeholder="UPI ID, bank details, etc."></textarea></label>
+    <label>Usual terms <textarea id="p_terms" rows="3"></textarea></label>
+    <label>Logo <input id="logoFile" type="file" accept="image/png,image/jpeg"></label>
+    <div id="logoBox" hidden><img id="logoImg" alt="Your logo"><button id="removeLogo" type="button">Remove logo</button></div>
+  </section>
+  <section>
+    <h2>Backup</h2>
+    <p>Your data is stored only on this phone. Save a backup regularly and keep it somewhere safe.</p>
+    <div class="row">
+      <button id="backup" type="button">Save backup</button>
+      <label class="filebtn">Restore backup<input id="restore" type="file" accept=".json,application/json,application/octet-stream,text/plain"></label>
+    </div>
+  </section>
+</main>
+
+<div id="modal" hidden><div role="dialog" aria-modal="true">
+  <p id="modalText"></p>
+  <div class="row"><button id="modalNo" type="button">Cancel</button><button id="modalYes" class="primary" type="button">OK</button></div>
+</div></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="core.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
